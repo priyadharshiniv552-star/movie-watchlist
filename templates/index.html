@@ -9,12 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070b14;
-      --bg-glow: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.24), transparent);
-      --surface: #111827;
-      --surface-soft: #0c1220;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-hover: rgba(129, 140, 248, 0.5);
+      --bg: #050811;
+      --bg-glow:
+        radial-gradient(ellipse 70% 45% at 15% -10%, rgba(99, 102, 241, 0.28), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% 5%, rgba(168, 85, 247, 0.20), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 50% 100%, rgba(14, 165, 233, 0.14), transparent 65%);
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-soft: rgba(12, 18, 32, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(129, 140, 248, 0.55);
       --text: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
@@ -37,8 +40,13 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg);
-      background-image: var(--bg-glow);
+      background-color: var(--bg);
+      background-image:
+        var(--bg-glow),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -48,7 +56,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(7, 11, 20, 0.82);
+      background: rgba(5, 8, 17, 0.78);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -139,6 +147,7 @@
     }
     .stat-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px 22px;
@@ -183,6 +192,7 @@
 
     .toolbar {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
@@ -239,6 +249,7 @@
     }
     .media-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -356,6 +367,7 @@
       text-align: center;
       padding: 60px 24px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px dashed var(--border);
       border-radius: 14px;
       color: var(--text-secondary);
@@ -376,7 +388,7 @@
     .modal {
       width: 100%;
       max-width: 540px;
-      background: var(--surface);
+      background: #111827;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 26px;
