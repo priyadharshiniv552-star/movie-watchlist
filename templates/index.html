@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Movie & Series Watchlist</title>
+  <title>CineTrack — Movie & Series Watchlist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f19;
-      --bg-glow: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent);
-      --surface: #131a2a;
-      --surface-hover: #182135;
-      --surface-soft: #0f1523;
+      --bg: #070b14;
+      --bg-glow: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.24), transparent);
+      --surface: #111827;
+      --surface-soft: #0c1220;
       --border: rgba(148, 163, 184, 0.14);
-      --border-hover: rgba(129, 140, 248, 0.45);
+      --border-hover: rgba(129, 140, 248, 0.5);
       --text: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-soft: rgba(99, 102, 241, 0.16);
       --movie-bar: linear-gradient(90deg, #6366f1, #818cf8);
       --series-bar: linear-gradient(90deg, #ec4899, #f472b6);
       --gold: #fbbf24;
@@ -46,12 +44,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Nav */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 15, 25, 0.78);
+      background: rgba(7, 11, 20, 0.82);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -72,18 +69,18 @@
       color: var(--text);
     }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #6366f1, #a855f7);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 6px 22px rgba(99, 102, 241, 0.4);
     }
     .brand-text h1 {
       margin: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -98,7 +95,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--accent);
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
       color: #fff;
       border: none;
       border-radius: 10px;
@@ -106,13 +103,12 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.38);
     }
     .btn-add:hover {
-      background: var(--accent-hover);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+      box-shadow: 0 6px 22px rgba(99, 102, 241, 0.5);
     }
 
     .container {
@@ -121,14 +117,11 @@
       padding: 36px 24px 72px;
     }
 
-    /* Hero Header */
-    .hero {
-      margin-bottom: 30px;
-    }
+    .hero { margin-bottom: 28px; }
     .hero h2 {
       margin: 0 0 6px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.95rem;
+      font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
     }
@@ -138,12 +131,11 @@
       font-size: 0.96rem;
     }
 
-    /* KPI Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
     .stat-card {
       background: var(--surface);
@@ -160,7 +152,7 @@
       transform: translateY(-2px);
     }
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -189,7 +181,6 @@
     .stat-icon.blue { background: var(--blue-soft); color: var(--blue); }
     .stat-icon.gold { background: var(--gold-soft); color: var(--gold); }
 
-    /* Toolbar */
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -225,16 +216,9 @@
       color: var(--text);
       font-size: 0.88rem;
       outline: none;
-      transition: border-color 0.15s;
     }
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .search-box input:focus { border-color: var(--accent); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filters select {
       padding: 9px 12px;
       border-radius: 9px;
@@ -246,18 +230,14 @@
       outline: none;
       cursor: pointer;
     }
-    .filters select:focus {
-      border-color: var(--accent);
-    }
+    .filters select:focus { border-color: var(--accent); }
 
-    /* Card Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 18px;
     }
     .media-card {
-      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -270,19 +250,11 @@
     .media-card:hover {
       transform: translateY(-4px);
       border-color: var(--border-hover);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
-    .card-accent-bar {
-      height: 4px;
-      width: 100%;
-      background: var(--movie-bar);
-    }
-    .card-accent-bar.series {
-      background: var(--series-bar);
-    }
-    .card-body {
-      padding: 20px 20px 16px;
-    }
+    .card-accent-bar { height: 4px; width: 100%; background: var(--movie-bar); }
+    .card-accent-bar.series { background: var(--series-bar); }
+    .card-body { padding: 20px 20px 16px; }
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -300,10 +272,7 @@
       background: var(--accent-soft);
       color: #a5b4fc;
     }
-    .type-pill.series {
-      background: rgba(236, 72, 153, 0.14);
-      color: #f9a8d4;
-    }
+    .type-pill.series { background: rgba(236, 72, 153, 0.14); color: #f9a8d4; }
     .rating-pill {
       display: inline-flex;
       align-items: center;
@@ -323,17 +292,12 @@
     .card-title {
       margin: 0 0 8px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--text);
     }
-    .card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .meta-tag {
       font-size: 0.76rem;
       font-weight: 500;
@@ -343,16 +307,11 @@
       border: 1px solid var(--border);
       color: var(--text-secondary);
     }
-    .card-notes {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
+    .card-notes { margin: 0; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
     .card-footer {
       padding: 13px 20px;
       border-top: 1px solid var(--border);
-      background: rgba(15, 21, 35, 0.55);
+      background: rgba(12, 18, 32, 0.65);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -392,7 +351,6 @@
       border-color: rgba(248, 113, 113, 0.25);
     }
 
-    /* Empty State */
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -403,11 +361,10 @@
       color: var(--text-secondary);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 15, 0.75);
+      background: rgba(5, 8, 15, 0.78);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -415,9 +372,7 @@
       z-index: 50;
       padding: 20px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
       max-width: 540px;
@@ -425,24 +380,15 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 26px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
       animation: popIn 0.18s ease-out;
     }
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.95) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-    .modal-head h3 {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.2rem;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .modal-head h3 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; }
     .btn-close {
       background: transparent;
       border: none;
@@ -453,11 +399,7 @@
       border-radius: 6px;
     }
     .btn-close:hover { background: rgba(148, 163, 184, 0.12); color: var(--text); }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-grid .full { grid-column: 1 / -1; }
     .form-grid label {
       display: block;
@@ -476,15 +418,8 @@
       font-size: 0.9rem;
       outline: none;
     }
-    .form-grid input:focus, .form-grid select:focus {
-      border-color: var(--accent);
-    }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 22px;
-    }
+    .form-grid input:focus, .form-grid select:focus { border-color: var(--accent); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
     .btn-secondary {
       background: transparent;
       color: var(--text-secondary);
@@ -506,9 +441,7 @@
       font-size: 0.82rem;
     }
 
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) {
       .stats-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
@@ -521,7 +454,7 @@
     <div class="topbar-inner">
       <a class="brand" href="/">
         <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
         </div>
         <div class="brand-text">
           <h1>CineTrack</h1>
@@ -537,7 +470,7 @@
 
   <main class="container">
     <div class="hero">
-      <h2>Your Watchlist Dashboard</h2>
+      <h2>Your Watchlist</h2>
       <p>Track what you're watching, organize favorites by genre and platform, and pick what's next.</p>
     </div>
 
@@ -658,11 +591,10 @@
     </section>
 
     <footer>
-      Built by Priyadharshini V · Flask + SQLite · Deployed on Render
+      © 2026 CineTrack · Curated by Priyadharshini V
     </footer>
   </main>
 
-  <!-- Add Title Modal -->
   <div class="modal-backdrop" id="addModal" onclick="if(event.target === this) closeModal()">
     <div class="modal">
       <div class="modal-head">
@@ -716,15 +648,9 @@
   </div>
 
   <script>
-    function openModal() {
-      document.getElementById('addModal').classList.add('open');
-    }
-    function closeModal() {
-      document.getElementById('addModal').classList.remove('open');
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+    function openModal() { document.getElementById('addModal').classList.add('open'); }
+    function closeModal() { document.getElementById('addModal').classList.remove('open'); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
     function filterCards() {
       const q = document.getElementById('liveSearch').value.toLowerCase().trim();
       document.querySelectorAll('.media-card').forEach(card => {
